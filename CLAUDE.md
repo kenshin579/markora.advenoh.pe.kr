@@ -9,7 +9,6 @@ Markora JetBrains 플러그인 홍보용 정적 랜딩 페이지 사이트.
 - **상위 워크스페이스:** `../` (markora 플러그인 본체와 같은 워크스페이스)
 - **도메인:** https://markora.advenoh.pe.kr
 - **디자인 원본:** `docs/design/` — React 18 + Babel standalone 프로토타입
-- **스펙:** `docs/superpowers/specs/2026-05-05-markora-landing-design.md`
 
 ## 빌드 / 개발
 
