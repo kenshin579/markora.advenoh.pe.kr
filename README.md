@@ -4,7 +4,7 @@
 
 - **도메인:** https://markora.advenoh.pe.kr
 - **JetBrains Marketplace:** https://plugins.jetbrains.com/plugin/31598-markora
-- **배포:** Netlify (정적 export)
+- **배포:** Cloudflare Workers 정적 자산 (정적 export)
 
 ## 기술 스택
 
@@ -27,7 +27,7 @@ npm run start    # 빌드 결과물 미리보기 → npx serve out -l 3000
 npm run check    # tsc --noEmit 타입 체크
 ```
 
-> Node 22 권장 (Netlify 빌드 환경 기준). `npm install` 시 `--legacy-peer-deps`가 필요할 수 있습니다.
+> Node 22 권장 (GitHub Actions 배포 빌드 기준). `npm install` 시 `--legacy-peer-deps`가 필요할 수 있습니다.
 
 빌드 시 `output: 'export'` + `trailingSlash: true` 설정으로 `out/index.html`(EN)과 `out/ko/index.html`(KO) 정적 파일이 생성됩니다.
 
@@ -66,11 +66,13 @@ docs/               # 디자인 원본 프로토타입 및 스펙
 
 ## 배포
 
-`netlify.toml`에 정의된 대로 Netlify에서 빌드/배포합니다.
+`main`에 머지하면 `.github/workflows/deploy.yml`이 빌드해 Cloudflare Workers 정적 자산으로 배포합니다.
 
-- Build command: `npm run build`
-- Publish directory: `out`
-- Node version: 22
+- 빌드: Node 22, `npm ci --legacy-peer-deps` → `npm run build` → `out/`
+- 배포: `cloudflare/wrangler-action`이 `wrangler.jsonc` 설정으로 `out/`을 올린다 (404는 `out/404.html`)
+- 호스트: `wrangler.jsonc`의 `routes` (`markora.advenoh.pe.kr/*`). DNS 레코드는 `kenshin579/charts`의 external-dns가 관리하며 proxied여야 Route로 들어온다
+- GitHub secret: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`
+- Google Analytics: 빌드 때 `NEXT_PUBLIC_GA_ID`가 있으면 켜진다. 지금 `deploy.yml`에는 넣지 않아 꺼져 있다
 
 ## 기여
 
