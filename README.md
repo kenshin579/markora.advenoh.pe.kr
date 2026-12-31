@@ -79,4 +79,4 @@ docs/               # 디자인 원본 프로토타입 및 스펙
 - main 브랜치 직접 commit 금지 — feature 브랜치 + PR 사용
 - 커밋 메시지: 영어, [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `chore:`, `docs:`)
 
-자세한 개발 가이드는 [`CLAUDE.md`](./CLAUDE.md)를 참고하세요.
+자세한 개발 가이드는 [`AGENTS.md`](./AGENTS.md)를 참고하세요.
